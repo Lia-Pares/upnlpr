@@ -1,11 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Formulario de Contacto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0049b5;
+            --bg: #f5f7fa;
+            --text: #333;
+            --border: #ccc;
+            --radius: 6px;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .contact-wrapper {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+            width: 100%;
+            max-width: 480px;
+            padding: 40px 32px;
+        }
+        h2 {
+            margin-top: 0;
+            margin-bottom: 24px;
+            text-align: center;
+            font-size: 24px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 15px;
+            transition: border-color .2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        button:hover {
+            background: var(--primary-dark);
+        }
+        .mensaje-exito {
+            display: none;
+            margin-top: 16px;
+            padding: 12px;
+            background: #d1f5d3;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-    
+
+<div class="contact-wrapper">
+    <h2>Contáctanos</h2>
+    <form id="contactForm" action="procesar.php" method="POST" novalidate>
+        <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="80">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" pattern="[0-9\s\-\+]{7,15}" placeholder="Ej: 5551234567">
+        </div>
+
+        <div class="form-group">
+            <label for="asunto">Asunto *</label>
+            <select id="asunto" name="asunto" required>
+                <option value="" disabled selected>Selecciona un asunto</option>
+                <option value="consulta">Consulta general</option>
+                <option value="soporte">Soporte técnico</option>
+                <option value="ventas">Ventas</option>
+                <option value="otro">Otro</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" required minlength="10" maxlength="1000"></textarea>
+        </div>
+
+        <button type="submit">Enviar mensaje</button>
+    </form>
+
+    <div id="mensajeExito" class="mensaje-exito">
+        ¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('contactForm');
+    const mensajeExito = document.getElementById('mensajeExito');
+
+    form.addEventListener('submit', function (e) {
+        if (!form.checkValidity()) {
+            e.preventDefault(); // Evita el envío si hay errores
+            form.reportValidity();
+            return;
+        }
+        e.preventDefault(); // Solo para demo; quitar si usas backend real
+
+        // Aquí puedes hacer fetch() a tu endpoint real
+        // Ejemplo: fetch('procesar.php', {method:'POST', body: new FormData(form)})
+
+        // Simulación de éxito:
+        mensajeExito.style.display = 'block';
+        form.reset();
+        setTimeout(() => mensajeExito.style.display = 'none', 4000);
+    });
+</script>
+
 </body>
 </html>
